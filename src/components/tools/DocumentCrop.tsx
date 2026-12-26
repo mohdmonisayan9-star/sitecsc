@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { adjust, detectCorners, fileToCanvas, insetQuad, rotate90, warp, type Point } from "@/lib/client/image";
 import { isPdf, renderPdf } from "@/lib/client/pdf";
-import type { Unit } from "@/lib/client/sheet";
+import type { PaperOrientation, Unit } from "@/lib/client/sheet";
 import { CornerEditor } from "./CornerEditor";
 import { SheetOutput } from "./SheetOutput";
 import { Chips, Dropzone, Notice, NumberField, Slider, uid, useTask } from "./ui";
@@ -31,6 +31,8 @@ export function DocumentCrop({ initialMode = "a4" }: { initialMode?: Mode }) {
   const [pairs, setPairs] = useState(initialMode === "id");
   const [sideBySide, setSideBySide] = useState(false);
   const [copies, setCopies] = useState(1);
+  const [orientation, setOrientation] = useState<PaperOrientation>("portrait");
+  const [matchOrientation, setMatchOrientation] = useState(true);
   const { busy, error, run } = useTask();
 
   const doc = docs.find((d) => d.id === selected);
@@ -52,8 +54,8 @@ export function DocumentCrop({ initialMode = "a4" }: { initialMode?: Mode }) {
             brightness: 100,
             contrast: 100,
             gray: false,
-            width: 100,
-            height: 70,
+            width: 70,
+            height: 100,
           });
         }
       }
@@ -70,14 +72,20 @@ export function DocumentCrop({ initialMode = "a4" }: { initialMode?: Mode }) {
     const ready = docs
       .filter((d) => d.result)
       .map((d) => {
-        const canvas = adjust(d.result!, d.brightness, d.contrast, d.gray);
+        let result = d.result!;
+        if (mode === "a4" && matchOrientation && result.width !== result.height &&
+          (result.width > result.height) !== (orientation === "landscape")) {
+          result = rotate90(result);
+        }
+        const canvas = adjust(result, d.brightness, d.contrast, d.gray);
         const ratio = canvas.width / canvas.height;
         let w: number;
         let h: number;
         if (mode === "id") {
           [w, h] = ratio >= 1 ? [85.6, 54] : [54, 85.6];
         } else if (mode === "a4") {
-          const scale = Math.min(200 / canvas.width, 287 / canvas.height);
+          const [maxWidth, maxHeight] = orientation === "portrait" ? [200, 287] : [287, 200];
+          const scale = Math.min(maxWidth / canvas.width, maxHeight / canvas.height);
           [w, h] = [canvas.width * scale, canvas.height * scale];
         } else {
           [w, h] = [d.width, d.height];
@@ -104,7 +112,7 @@ export function DocumentCrop({ initialMode = "a4" }: { initialMode?: Mode }) {
       };
     });
     return Array.from({ length: copies }, () => list).flat();
-  }, [docs, mode, pairs, sideBySide, copies]);
+  }, [docs, mode, pairs, sideBySide, copies, orientation, matchOrientation]);
 
   return (
     <div className="grid gap-5 lg:grid-cols-2">
@@ -135,6 +143,12 @@ export function DocumentCrop({ initialMode = "a4" }: { initialMode?: Mode }) {
                 </label>
               )}
             </div>
+          )}
+          {mode === "a4" && (
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" className="accent-brand" checked={matchOrientation} onChange={(e) => setMatchOrientation(e.target.checked)} />
+              Rotate document to match paper orientation
+            </label>
           )}
           <Dropzone
             accept="image/*,application/pdf"
@@ -225,8 +239,8 @@ export function DocumentCrop({ initialMode = "a4" }: { initialMode?: Mode }) {
                   <button className="btn btn-ghost" onClick={() => setEditing(true)}>
                     ✂️ Re-crop
                   </button>
-                  <button className="btn btn-ghost" onClick={() => patch(doc.id, { result: rotate90(doc.result!) })}>
-                    ↻ Rotate result
+                  <button className="btn btn-ghost" onClick={() => patch(doc.id, { result: mode === "a4" && matchOrientation ? rotate90(rotate90(doc.result!)) : rotate90(doc.result!) })}>
+                    ↻ {mode === "a4" && matchOrientation ? "Rotate 180°" : "Rotate result"}
                   </button>
                 </div>
               </>
@@ -244,7 +258,9 @@ export function DocumentCrop({ initialMode = "a4" }: { initialMode?: Mode }) {
         )}
       </div>
       <div>
-        <SheetOutput units={units} name="ayesha-csc-document" defaultGap={3} />
+        <SheetOutput units={units} name="ayesha-csc-document" defaultGap={3}
+          orientation={mode === "a4" ? orientation : undefined}
+          onOrientationChange={mode === "a4" ? setOrientation : undefined} />
       </div>
     </div>
   );
