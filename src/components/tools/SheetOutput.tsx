@@ -1,27 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { canvasToBlob, download } from "@/lib/client/image";
-import { layout, PAPERS, printCanvases, renderPage, savePdf, type Paper, type Unit } from "@/lib/client/sheet";
+import { layout, orientPaper, PAPERS, printCanvases, renderPage, savePdf, type Paper, type PaperOrientation, type Unit } from "@/lib/client/sheet";
 import { Field, Notice, NumberField, useTask } from "./ui";
 
 /** Live paper preview with paper, margin and gap settings plus PDF / JPG / print export. */
-export function SheetOutput({ units, name = "ayesha-csc-sheet", defaultPaper = "a4", defaultMargin = 4, defaultGap = 2 }: {
+export function SheetOutput({ units, name = "ayesha-csc-sheet", defaultPaper = "a4", defaultMargin = 4, defaultGap = 2, orientation, onOrientationChange }: {
   units: Unit[];
   name?: string;
   defaultPaper?: string;
   defaultMargin?: number;
   defaultGap?: number;
+  orientation?: PaperOrientation;
+  onOrientationChange?: (orientation: PaperOrientation) => void;
 }) {
   const [paperKey, setPaperKey] = useState(defaultPaper);
   const [custom, setCustom] = useState<Paper>({ w: 210, h: 297 });
+  const [localOrientation, setLocalOrientation] = useState<PaperOrientation>("portrait");
+  const selectedOrientation = orientation ?? localOrientation;
+  const changeOrientation = (value: PaperOrientation) => {
+    setLocalOrientation(value);
+    onOrientationChange?.(value);
+    setCurrent(0);
+  };
   const [margin, setMargin] = useState(defaultMargin);
   const [gap, setGap] = useState(defaultGap);
   const [border, setBorder] = useState(true);
   const [current, setCurrent] = useState(0);
   const [previews, setPreviews] = useState<string[]>([]);
   const { busy, error, run } = useTask();
-  const paper = paperKey === "custom" ? custom : PAPERS[paperKey];
+  const paper = useMemo(() => orientPaper(paperKey === "custom" ? custom : PAPERS[paperKey], selectedOrientation), [paperKey, custom, selectedOrientation]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -54,6 +63,12 @@ export function SheetOutput({ units, name = "ayesha-csc-sheet", defaultPaper = "
             <option value="custom">Custom size</option>
           </select>
         </Field>
+        <Field label="Paper orientation">
+          <select className="input" value={selectedOrientation} onChange={(e) => changeOrientation(e.target.value as PaperOrientation)}>
+            <option value="portrait">Portrait (vertical)</option>
+            <option value="landscape">Landscape (horizontal)</option>
+          </select>
+        </Field>
         <NumberField label="Margin (mm)" value={margin} onChange={setMargin} max={30} />
         <NumberField label="Gap (mm)" value={gap} onChange={setGap} max={30} />
         <label className="flex items-end gap-2 pb-2 text-sm">
@@ -62,8 +77,8 @@ export function SheetOutput({ units, name = "ayesha-csc-sheet", defaultPaper = "
         </label>
         {paperKey === "custom" && (
           <>
-            <NumberField label="Width (mm)" value={custom.w} min={30} max={500} onChange={(w) => setCustom((c) => ({ ...c, w }))} />
-            <NumberField label="Height (mm)" value={custom.h} min={30} max={500} onChange={(h) => setCustom((c) => ({ ...c, h }))} />
+            <NumberField label="Width (mm)" value={paper.w} min={30} max={500} onChange={(w) => { setCustom({ ...paper, w }); changeOrientation(w > paper.h ? "landscape" : "portrait"); }} />
+            <NumberField label="Height (mm)" value={paper.h} min={30} max={500} onChange={(h) => { setCustom({ ...paper, h }); changeOrientation(paper.w > h ? "landscape" : "portrait"); }} />
           </>
         )}
       </div>
