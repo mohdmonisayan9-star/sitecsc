@@ -1,6 +1,13 @@
 import { canvasToBlob, context, createCanvas, download } from "./image";
 
 export type Paper = { w: number; h: number };
+export type PaperOrientation = "portrait" | "landscape";
+
+export function orientPaper(paper: Paper, orientation: PaperOrientation): Paper {
+  const short = Math.min(paper.w, paper.h);
+  const long = Math.max(paper.w, paper.h);
+  return orientation === "portrait" ? { w: short, h: long } : { w: long, h: short };
+}
 
 export const PAPERS: Record<string, Paper & { label: string }> = {
   a4: { label: "A4 (210 × 297 mm)", w: 210, h: 297 },
