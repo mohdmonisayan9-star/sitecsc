@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { takeHandoff } from "@/lib/client/handoff";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export function Dropzone({
   accept,
@@ -23,6 +25,12 @@ export function Dropzone({
     const files = Array.from(list ?? []);
     if (files.length) onFiles(multiple ? files : files.slice(0, 1));
   };
+  useEffect(() => {
+    const files = takeHandoff();
+    if (files.length) onFiles(multiple ? files : files.slice(0, 1));
+    // Runs once, when the tool opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <button
       type="button"
