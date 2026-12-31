@@ -6,6 +6,7 @@ import { FAQ } from "@/lib/content";
 import { getSettings } from "@/lib/settings";
 import { TOOLS } from "@/lib/tools";
 import { socialLinks } from "@/components/SiteFooter";
+import { CommandDeck } from "@/components/CommandDeck";
 import { ToolGrid } from "@/components/ToolGrid";
 
 export default async function Home() {
@@ -33,7 +34,7 @@ export default async function Home() {
               <span className="h-2 w-2 rounded-full bg-[#c5f36b]" /> {shop.shopName} · DIGITAL STUDIO
             </p>
             <h1 className="mt-6 text-4xl leading-[1.03] font-extrabold tracking-tight sm:text-5xl lg:text-7xl">
-              Your print &amp; document <span className="text-[#c5f36b]">workspace.</span>
+              Drop it in. Print it out.
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
               Crop scans, create photo sheets, edit PDFs and prepare prints from one beautifully simple workspace.
@@ -46,42 +47,7 @@ export default async function Home() {
               <span>✓ {TOOLS.length} useful tools</span><span>✓ A4 print layouts</span><span>✓ No login for tools</span>
             </div>
           </div>
-          <div aria-hidden className="hero-art mx-auto w-full max-w-[470px]">
-            <svg viewBox="0 0 460 380" className="w-full" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="sheet" x2="1" y2="1"><stop stopColor="#ffffff"/><stop offset="1" stopColor="#ded7ff"/></linearGradient>
-                <linearGradient id="tile" x2="1" y2="1"><stop stopColor="#c5f36b"/><stop offset="1" stopColor="#70d6c4"/></linearGradient>
-                <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#100b37" floodOpacity=".35"/></filter>
-              </defs>
-              <circle cx="230" cy="190" r="146" fill="none" stroke="#b7a8ff" strokeOpacity=".35" strokeWidth="1"/>
-              <circle cx="230" cy="190" r="170" fill="none" stroke="#b7a8ff" strokeOpacity=".18" strokeDasharray="4 7"/>
-              <g transform="translate(133 35) rotate(-12 100 145)" filter="url(#shadow)">
-                <rect width="200" height="282" rx="13" fill="url(#sheet)"/>
-                <rect x="19" y="22" width="76" height="8" rx="4" fill="#6045d8"/>
-                <rect x="19" y="39" width="145" height="5" rx="2.5" fill="#aba0df"/>
-                <rect x="19" y="50" width="121" height="5" rx="2.5" fill="#c5bced"/>
-                <rect x="19" y="70" width="162" height="102" rx="8" fill="#bcaeff"/>
-                <path d="M19 151 L65 105 96 133 128 93 181 153 V164 Q181 172 173 172 H27 Q19 172 19 164Z" fill="#7155dd"/>
-                <circle cx="151" cy="94" r="12" fill="#d3f788"/>
-                {[0,1,2,3].map(i => <rect key={i} x="19" y={192+i*15} width={i===3?85:160-i*9} height="5" rx="2.5" fill="#b4a8e5"/>)}
-              </g>
-              <g transform="translate(32 191) rotate(-9 52 38)" filter="url(#shadow)">
-                <rect width="105" height="77" rx="11" fill="url(#tile)"/>
-                <path d="M24 27V17h12 M69 17h12v10 M24 50v10h12 M69 60h12V50" fill="none" stroke="#213259" strokeWidth="4" strokeLinecap="round"/>
-                <path d="M40 39l9 9 18-20" fill="none" stroke="#213259" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
-              </g>
-              <g transform="translate(309 219) rotate(10 58 40)" filter="url(#shadow)">
-                <rect width="115" height="82" rx="12" fill="#fff"/>
-                <rect x="10" y="12" width="37" height="47" rx="5" fill="#d8d0ff"/>
-                <circle cx="28.5" cy="28" r="8" fill="#7155dd"/>
-                <path d="M14 55 Q15 37 28 38 Q42 38 44 55Z" fill="#7155dd"/>
-                <rect x="56" y="19" width="44" height="6" rx="3" fill="#6045d8"/>
-                <rect x="56" y="33" width="42" height="4" rx="2" fill="#c2b8ec"/>
-                <rect x="56" y="43" width="31" height="4" rx="2" fill="#c2b8ec"/>
-              </g>
-              <path d="M372 70v24 M360 82h24 M82 94v14 M75 101h14" stroke="#c5f36b" strokeWidth="3" strokeLinecap="round"/>
-            </svg>
-          </div>
+          <CommandDeck />
         </div>
       </section>
 

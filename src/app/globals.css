@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #17152e;
-  --color-brand: #6045d8;
-  --color-brand-dark: #4932b4;
-  --color-marigold: #c5f36b;
-  --color-paper: #f6f5fc;
+  --color-ink: #101433;
+  --color-brand: #2b3cf0;
+  --color-brand-dark: #1f2cbd;
+  --color-marigold: #ffd400;
+  --color-paper: #eef1f7;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-head), var(--font-body), ui-sans-serif, sans-serif;
 }
@@ -118,3 +118,19 @@ body { background: #f6f5fc; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Press-room look and home page file deck */
+.studio-hero { background: #2b3cf0; border-bottom: 10px solid transparent; border-image: linear-gradient(90deg, #00a7e1 33%, #e5007d 0 66%, #ffd400 0) 1; }
+.studio-hero h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: .98; text-shadow: 4px 4px 0 #e5007d, -3px -2px 0 #00a7e1; }
+.deck { display: grid; gap: .75rem; position: relative; z-index: 1; min-width: 0; }
+.deck-search { width: 100%; border-radius: 999px; background: #fff; color: #101433; padding: .75rem 1.25rem; }
+.deck-drop { display: grid; justify-items: center; gap: .5rem; min-height: 230px; align-content: center; padding: 1.25rem; background: #fff; color: #101433; border: 3px dashed #101433; border-radius: 6px; box-shadow: 10px 10px 0 #101433; cursor: pointer; overflow-wrap: anywhere; }
+.deck-drop.is-over { background: #ffd400; }
+.deck-sheet { position: relative; overflow: hidden; }
+.deck-sheet img { max-height: 160px; }
+.deck-sheet::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #e5007d; box-shadow: 0 0 16px 5px #e5007d; animation: scan 1.6s ease-in-out 2 alternate both; }
+@keyframes scan { from { top: 0; } to { top: 100%; opacity: 0; } }
+.deck-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .5rem; }
+.deck-tools a { display: flex; gap: .5rem; align-items: center; padding: .65rem .75rem; border-radius: 6px; background: #101433; color: #fff; font-size: .8rem; font-weight: 700; }
+.deck-tools a:hover, .deck-tools a:focus-visible { background: #ffd400; color: #101433; }
+@media (prefers-reduced-motion: reduce) { .deck-sheet::after { display: none; } }
