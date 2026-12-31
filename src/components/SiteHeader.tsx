@@ -17,7 +17,7 @@ export function SiteHeader({ name }: { name: string }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   return (
-    <header className="sticky top-0 z-30 border-b border-ink/10 bg-white/95 backdrop-blur print:hidden">
+    <header className="sticky top-0 z-30 border-b border-ink/10 bg-white/95 shadow-sm backdrop-blur print:hidden">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link href="/" onClick={() => setOpen(false)}>
           <Logo name={name} />
@@ -29,7 +29,7 @@ export function SiteHeader({ name }: { name: string }) {
             </Link>
           ))}
           <Link href="/quick-print" className="btn btn-accent">
-            📲 Send for Print
+            Send for Print ↗
           </Link>
         </nav>
         <button className="btn btn-ghost lg:hidden" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}>

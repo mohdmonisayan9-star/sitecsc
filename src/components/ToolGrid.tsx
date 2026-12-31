@@ -9,7 +9,7 @@ export function ToolGrid() {
   const [category, setCategory] = useState<Category | "All">("All");
   const q = query.trim().toLowerCase();
   const list = TOOLS.filter(
-    (t) => (category === "All" || t.category === category) && `${t.title} ${t.hindi} ${t.description}`.toLowerCase().includes(q),
+    (t) => (category === "All" || t.category === category) && `${t.title} ${t.description}`.toLowerCase().includes(q),
   );
 
   return (
@@ -26,11 +26,11 @@ export function ToolGrid() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((t) => (
-          <Link key={t.slug} href={`/tools/${t.slug}`} className="card group flex gap-4 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-paper text-2xl font-bold">{t.icon}</span>
+          <Link key={t.slug} href={`/tools/${t.slug}`} className="card tool-tile group flex flex-col gap-3 transition hover:-translate-y-1 hover:border-brand">
+            <span data-category={t.category} className="tool-symbol flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-2xl font-bold">{t.icon}</span>
             <span>
               <span className="block font-bold group-hover:text-brand">{t.title}</span>
-              <span className="block text-xs font-semibold text-brand/80">{t.hindi}</span>
+              <span className="mt-1 block text-xs font-bold uppercase tracking-wider text-brand">{t.category}</span>
               <span className="mt-1 block text-sm text-ink/60">{t.description}</span>
             </span>
           </Link>
