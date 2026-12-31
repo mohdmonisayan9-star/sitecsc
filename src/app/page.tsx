@@ -26,58 +26,68 @@ export default async function Home() {
         </div>
       )}
 
-      <section className="border-b border-ink/10 bg-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-[1.3fr_1fr] md:py-20">
-          <div>
-            <p className="text-sm font-bold text-brand">{shop.shopName} · आपका अपना सेवा केंद्र</p>
-            <h1 className="mt-3 text-4xl leading-[1.05] font-extrabold tracking-tight md:text-6xl">
-              Smart print &amp; online service tools, <span className="text-brand">all at one counter.</span>
+      <section className="studio-hero text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-14 md:grid-cols-[1.12fr_1fr] md:gap-10 md:py-20">
+          <div className="relative z-10">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold tracking-wider text-[#d6f993]">
+              <span className="h-2 w-2 rounded-full bg-[#c5f36b]" /> {shop.shopName} · DIGITAL STUDIO
+            </p>
+            <h1 className="mt-6 text-4xl leading-[1.03] font-extrabold tracking-tight sm:text-5xl lg:text-7xl">
+              Your print &amp; document <span className="text-[#c5f36b]">workspace.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-ink/65">
-              Straighten documents, make passport photos, work with PDFs and prepare A4 print sheets. Send files to our counter from your own phone.
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
+              Crop scans, create photo sheets, edit PDFs and prepare prints from one beautifully simple workspace.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/tools/document-crop" className="btn btn-primary !px-6 !py-3">
-                📐 Crop a document
-              </Link>
-              <Link href="/tools/passport-photo" className="btn btn-ghost !px-6 !py-3">
-                🪪 Make passport photos
-              </Link>
-              <Link href="/quick-print" className="btn btn-accent !px-6 !py-3">
-                📲 Send for print
-              </Link>
+              <Link href="/tools" className="btn btn-accent !px-6 !py-3">Explore all tools <span aria-hidden>→</span></Link>
+              <Link href="/quick-print" className="btn !border !border-white/30 !bg-white/10 !px-6 !py-3 !text-white hover:!bg-white/20">Send for print</Link>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white/70">
+              <span>✓ {TOOLS.length} useful tools</span><span>✓ A4 print layouts</span><span>✓ No login for tools</span>
             </div>
           </div>
-          {/* Illustration: an A4 photo sheet with crop marks */}
-          <div aria-hidden className="crop-marks mx-auto w-full max-w-xs p-7">
-            <div className="aspect-[210/297] rotate-2 rounded-sm border border-ink/10 bg-white p-4 shadow-2xl">
-              <div className="grid grid-cols-4 gap-2">
-                {Array.from({ length: 8 }, (_, i) => (
-                  <div key={i} className="relative aspect-[35/45] overflow-hidden border border-ink/20 bg-[#cfe6f7]">
-                    <span className="absolute top-[18%] left-1/2 h-[34%] w-[46%] -translate-x-1/2 rounded-full bg-[#c98f6b]" />
-                    <span className="absolute -bottom-[12%] left-1/2 h-[48%] w-[82%] -translate-x-1/2 rounded-t-full bg-brand" />
-                  </div>
-                ))}
-              </div>
-              <div className="mt-5 space-y-3">
-                {[0, 1].map((i) => (
-                  <div key={i} className="mx-auto flex aspect-[85.6/54] w-3/5 gap-2 rounded-md border border-ink/20 p-2">
-                    <span className="w-1/4 rounded-sm bg-ink/15" />
-                    <span className="flex-1 space-y-1.5 pt-1">
-                      <span className="block h-1.5 w-4/5 rounded bg-marigold" />
-                      <span className="block h-1.5 w-full rounded bg-ink/15" />
-                      <span className="block h-1.5 w-2/3 rounded bg-ink/15" />
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div aria-hidden className="hero-art mx-auto w-full max-w-[470px]">
+            <svg viewBox="0 0 460 380" className="w-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sheet" x2="1" y2="1"><stop stopColor="#ffffff"/><stop offset="1" stopColor="#ded7ff"/></linearGradient>
+                <linearGradient id="tile" x2="1" y2="1"><stop stopColor="#c5f36b"/><stop offset="1" stopColor="#70d6c4"/></linearGradient>
+                <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#100b37" floodOpacity=".35"/></filter>
+              </defs>
+              <circle cx="230" cy="190" r="146" fill="none" stroke="#b7a8ff" strokeOpacity=".35" strokeWidth="1"/>
+              <circle cx="230" cy="190" r="170" fill="none" stroke="#b7a8ff" strokeOpacity=".18" strokeDasharray="4 7"/>
+              <g transform="translate(133 35) rotate(-12 100 145)" filter="url(#shadow)">
+                <rect width="200" height="282" rx="13" fill="url(#sheet)"/>
+                <rect x="19" y="22" width="76" height="8" rx="4" fill="#6045d8"/>
+                <rect x="19" y="39" width="145" height="5" rx="2.5" fill="#aba0df"/>
+                <rect x="19" y="50" width="121" height="5" rx="2.5" fill="#c5bced"/>
+                <rect x="19" y="70" width="162" height="102" rx="8" fill="#bcaeff"/>
+                <path d="M19 151 L65 105 96 133 128 93 181 153 V164 Q181 172 173 172 H27 Q19 172 19 164Z" fill="#7155dd"/>
+                <circle cx="151" cy="94" r="12" fill="#d3f788"/>
+                {[0,1,2,3].map(i => <rect key={i} x="19" y={192+i*15} width={i===3?85:160-i*9} height="5" rx="2.5" fill="#b4a8e5"/>)}
+              </g>
+              <g transform="translate(32 191) rotate(-9 52 38)" filter="url(#shadow)">
+                <rect width="105" height="77" rx="11" fill="url(#tile)"/>
+                <path d="M24 27V17h12 M69 17h12v10 M24 50v10h12 M69 60h12V50" fill="none" stroke="#213259" strokeWidth="4" strokeLinecap="round"/>
+                <path d="M40 39l9 9 18-20" fill="none" stroke="#213259" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+              </g>
+              <g transform="translate(309 219) rotate(10 58 40)" filter="url(#shadow)">
+                <rect width="115" height="82" rx="12" fill="#fff"/>
+                <rect x="10" y="12" width="37" height="47" rx="5" fill="#d8d0ff"/>
+                <circle cx="28.5" cy="28" r="8" fill="#7155dd"/>
+                <path d="M14 55 Q15 37 28 38 Q42 38 44 55Z" fill="#7155dd"/>
+                <rect x="56" y="19" width="44" height="6" rx="3" fill="#6045d8"/>
+                <rect x="56" y="33" width="42" height="4" rx="2" fill="#c2b8ec"/>
+                <rect x="56" y="43" width="31" height="4" rx="2" fill="#c2b8ec"/>
+              </g>
+              <path d="M372 70v24 M360 82h24 M82 94v14 M75 101h14" stroke="#c5f36b" strokeWidth="3" strokeLinecap="round"/>
+            </svg>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="text-2xl font-extrabold md:text-3xl">All-in-one tools — {TOOLS.length} free tools</h2>
+        <p className="section-kicker mb-2">Tool library</p>
+        <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Explore the tool library</h2>
         <p className="mt-1 mb-6 text-ink/65">Pick a tool, check the preview, then download or print. No login needed.</p>
         <ToolGrid />
       </section>

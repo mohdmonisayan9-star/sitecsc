@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #13233a;
-  --color-brand: #0b6b63;
-  --color-brand-dark: #084f49;
-  --color-marigold: #f2a20c;
-  --color-paper: #f7f4ec;
+  --color-ink: #17152e;
+  --color-brand: #6045d8;
+  --color-brand-dark: #4932b4;
+  --color-marigold: #c5f36b;
+  --color-paper: #f6f5fc;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-head), var(--font-body), ui-sans-serif, sans-serif;
 }
@@ -83,4 +83,38 @@
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+}
+
+
+/* Studio interface */
+body { background: #f6f5fc; }
+::selection { background: #c5f36b; color: #17152e; }
+:focus-visible { outline: 3px solid #8066f4; outline-offset: 3px; }
+@layer components {
+  .btn { @apply rounded-xl transition duration-200; }
+  .btn-primary { box-shadow: 0 5px 15px #6045d82b; }
+  .card { @apply rounded-2xl; box-shadow: 0 5px 20px #29204b08; }
+  .studio-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: radial-gradient(ellipse at 83% 20%, #805af0 0%, transparent 43%),
+      radial-gradient(ellipse at 55% 110%, #393087 0%, transparent 48%),
+      linear-gradient(120deg, #17152e 8%, #29205d 58%, #49349d 100%);
+  }
+  .studio-hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .17;
+    background-image: linear-gradient(#b4a8ff 1px, transparent 1px), linear-gradient(90deg, #b4a8ff 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(90deg, transparent 25%, black 85%);
+  }
+  .hero-art { filter: drop-shadow(0 24px 32px #100b3780); }
+  .tool-tile { position: relative; overflow: hidden; background: linear-gradient(150deg, #fff 48%, #f4f1ff); }
+  .tool-tile:hover { box-shadow: 0 12px 30px #49349d21; }
+  .tool-symbol { background: linear-gradient(145deg, #ede7ff, #d9d2ff); color: #5335c7; }
+  .tool-symbol[data-category="Photo"] { background: linear-gradient(145deg, #e1f4ff, #c8e2ff); color: #2664a1; }
+  .tool-symbol[data-category="PDF & Image"] { background: linear-gradient(145deg, #ffe9dd, #ffd6c4); color: #a34428; }
+  .tool-symbol[data-category="Design & Typing"] { background: linear-gradient(145deg, #e4f8c8, #d0edab); color: #44661b; }
+  .section-kicker { @apply text-xs font-extrabold uppercase; letter-spacing: .17em; color: #6045d8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
