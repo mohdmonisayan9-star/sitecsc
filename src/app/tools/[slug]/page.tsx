@@ -30,7 +30,7 @@ export default async function ToolPage({ params }: Props) {
           / {tool.title}
         </p>
         <h1 className="mt-2 text-2xl font-extrabold md:text-3xl">
-          {tool.icon} {tool.title} <span className="text-base font-semibold text-brand">{tool.hindi}</span>
+          {tool.icon} {tool.title}
         </h1>
         <p className="mt-1 text-ink/65">{tool.description}</p>
       </div>
