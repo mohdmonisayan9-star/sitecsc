@@ -27,7 +27,7 @@ export function FontConverter() {
       />
       <div className="grid gap-4 md:grid-cols-2">
         <label className="card block">
-          <span className="label">{direction === "u2k" ? "Unicode Hindi (Mangal)" : "Kruti Dev text"}</span>
+          <span className="label">{direction === "u2k" ? "Unicode (Mangal)" : "Kruti Dev text"}</span>
           <textarea
             className="input h-72"
             style={direction === "k2u" ? krutiFont : undefined}
@@ -36,7 +36,7 @@ export function FontConverter() {
               setText(e.target.value);
               setCopied(false);
             }}
-            placeholder={direction === "u2k" ? "यहाँ हिंदी लिखें या पेस्ट करें…" : "Paste Kruti Dev text here…"}
+            placeholder={direction === "u2k" ? "Type or paste Unicode text here…" : "Paste Kruti Dev text here…"}
           />
         </label>
         <div className="card">

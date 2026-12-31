@@ -131,7 +131,7 @@ const SPECS: Record<CardKind, Spec> = {
     ],
     initial: {
       title: "AYESHA CSC CENTER",
-      headline: "सभी ऑनलाइन काम एक ही जगह",
+      headline: "Online services in one place",
       services: "Online form filling\nPAN & Passport form assistance\nBill payment & money transfer\nPassport size photo\nPrint, scan & lamination",
     },
     draw(ctx, W, H, v, color, photo) {
@@ -170,7 +170,7 @@ const SPECS: Record<CardKind, Spec> = {
       { key: "host", label: "From" },
     ],
     initial: {
-      top: "॥ श्री गणेशाय नमः ॥",
+      top: "",
       title: "Wedding Invitation",
       names: "Name ❤ Name",
       message: "With great joy we invite you and your family to bless the couple with your presence.",

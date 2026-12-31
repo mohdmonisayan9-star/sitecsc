@@ -211,7 +211,7 @@ const BIODATA_GROUPS: { title: string; fields: FieldDef[] }[] = [
 ];
 
 export function BiodataMaker() {
-  const [v, set] = useValues({ heading: "॥ श्री गणेशाय नमः ॥" });
+  const [v, set] = useValues({ heading: "" });
   const [photo, setPhoto] = useState("");
   const [color, setColor] = useState(COLORS[2]);
   return (
@@ -258,15 +258,15 @@ export function BiodataMaker() {
 const TEMPLATES = {
   job: {
     label: "Job application",
-    to: "श्रीमान् प्रबंधक महोदय,",
-    subject: "नौकरी हेतु आवेदन पत्र",
-    body: "महोदय,\n\nसविनय निवेदन है कि मुझे ज्ञात हुआ है कि आपके संस्थान में ______ का पद रिक्त है। मैं इस पद के लिए आवेदन करना चाहता/चाहती हूँ। मेरी शैक्षणिक योग्यता ______ है तथा मुझे ______ का अनुभव है।\n\nअतः आपसे निवेदन है कि मुझे सेवा का अवसर प्रदान करने की कृपा करें।",
+    to: "The Manager,",
+    subject: "Application for employment",
+    body: "Dear Sir or Madam,\n\nI am writing to apply for the position of ______ at your organization. My qualifications are ______ and my relevant experience is ______.\n\nThank you for considering my application.",
   },
   leave: {
     label: "Leave (school)",
-    to: "श्रीमान् प्रधानाचार्य महोदय,",
-    subject: "अवकाश हेतु प्रार्थना पत्र",
-    body: "महोदय,\n\nसविनय निवेदन है कि मैं आपके विद्यालय की कक्षा ______ का/की छात्र/छात्रा हूँ। ______ के कारण मैं दिनांक ______ से ______ तक विद्यालय आने में असमर्थ हूँ।\n\nअतः मुझे अवकाश प्रदान करने की कृपा करें।",
+    to: "The Principal,",
+    subject: "Request for school leave",
+    body: "Dear Principal,\n\nI am a student in class ______. I will be unable to attend school from ______ to ______ because of ______.\n\nPlease grant me leave for these dates. Thank you.",
   },
   bank: {
     label: "Bank request",
@@ -286,7 +286,6 @@ type TemplateKey = keyof typeof TEMPLATES;
 export function ApplicationMaker() {
   const [kind, setKind] = useState<TemplateKey>("job");
   const [v, set] = useValues({ to: TEMPLATES.job.to, subject: TEMPLATES.job.subject, body: TEMPLATES.job.body, date: "" });
-  const hindi = kind === "job" || kind === "leave";
   return (
     <Editor
       fields={[
@@ -304,21 +303,21 @@ export function ApplicationMaker() {
       preview={
         <Sheet>
           <div className="text-[15px] leading-7 whitespace-pre-wrap">
-            <p>{hindi ? "सेवा में," : "To,"}</p>
+            <p>To,</p>
             <p>{v.to}</p>
             <p>{v.office}</p>
             <p className="mt-5 font-bold">
-              {hindi ? "विषय: " : "Subject: "}
+              Subject: 
               {v.subject}
             </p>
             <p className="mt-5">{v.body}</p>
             <div className="mt-10 flex justify-between gap-8">
               <p>
-                {hindi ? "दिनांक: " : "Date: "}
+                Date: 
                 {v.date}
               </p>
               <div>
-                <p>{hindi ? "प्रार्थी" : "Yours faithfully"}</p>
+                <p>Yours faithfully</p>
                 <p className="mt-10">{v.name}</p>
                 <p>{v.address}</p>
                 <p>{v.phone}</p>
